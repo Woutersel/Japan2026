@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Japan Family Trip · April 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --paper: #f5f0e8;
+    --paper2: #ede8dc;
+    --red: #c0392b;
+    --red-light: #f5e6e4;
+    --gold: #b5862a;
+    --gold-light: #f7f0e0;
+    --teal: #1a6b6b;
+    --teal-light: #e0f0ef;
+    --blue: #1a3d6b;
+    --blue-light: #e0eaf5;
+    --muted: #7a7060;
+    --border: rgba(26,26,26,0.12);
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--paper); color: var(--ink); min-height: 100vh; font-size: 15px; line-height: 1.6; }
+
+  header { background: var(--ink); color: var(--paper); padding: 28px 20px 24px; position: sticky; top: 0; z-index: 100; border-bottom: 3px solid var(--red); }
+  .header-inner { max-width: 600px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .header-title { font-family: 'Shippori Mincho', serif; font-size: 22px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.2; }
+  .header-subtitle { font-size: 12px; color: rgba(245,240,232,0.6); margin-top: 3px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .jp-char { font-family: 'Shippori Mincho', serif; font-size: 36px; color: var(--red); line-height: 1; flex-shrink: 0; }
+
+  .city-nav { background: var(--paper2); border-bottom: 1px solid var(--border); padding: 10px 16px; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .city-nav::-webkit-scrollbar { display: none; }
+  .city-nav-inner { display: inline-flex; gap: 8px; }
+  .city-pill { display: inline-flex; align-items: center; gap: 5px; padding: 6px 14px; border-radius: 100px; font-size: 13px; font-weight: 500; cursor: pointer; border: 1.5px solid transparent; background: transparent; color: var(--muted); transition: all 0.2s; white-space: nowrap; font-family: 'DM Sans', sans-serif; }
+  .city-pill.active, .city-pill:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  main { max-width: 600px; margin: 0 auto; padding: 20px 16px 80px; }
+
+  .alert-banner { background: var(--red-light); border: 1.5px solid var(--red); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px; display: flex; gap: 12px; align-items: flex-start; }
+  .alert-banner .alert-icon { font-size: 20px; flex-shrink: 0; }
+  .alert-title { font-weight: 600; font-size: 13px; color: var(--red); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .alert-text { font-size: 13px; color: var(--ink); line-height: 1.5; }
+
+  .luggage-banner { background: var(--gold-light); border: 1.5px solid var(--gold); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 20px; display: flex; gap: 12px; align-items: flex-start; }
+  .luggage-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+  .luggage-title { font-weight: 600; font-size: 13px; color: var(--gold); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .luggage-text { font-size: 13px; color: var(--ink); line-height: 1.5; }
+  .luggage-text a { color: var(--teal); font-weight: 500; }
+
+  .day-card { background: white; border-radius: var(--radius); border: 1px solid var(--border); margin-bottom: 12px; overflow: hidden; transition: box-shadow 0.2s; }
+  .day-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  .day-header { display: flex; align-items: stretch; cursor: pointer; user-select: none; }
+  .day-date-block { background: var(--ink); color: var(--paper); padding: 14px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 64px; flex-shrink: 0; }
+  .day-date-block.travel { background: var(--red); }
+  .day-date-block.free { background: var(--teal); }
+  .day-date-block.arrival { background: var(--blue); }
+  .day-date-block.gold { background: var(--gold); }
+  .day-num { font-family: 'Shippori Mincho', serif; font-size: 26px; font-weight: 700; line-height: 1; }
+  .day-month { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.8; margin-top: 2px; }
+  .day-info { flex: 1; padding: 14px 14px 14px 16px; display: flex; flex-direction: column; justify-content: center; }
+  .day-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 3px; }
+  .day-title { font-family: 'Shippori Mincho', serif; font-size: 17px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+  .day-summary { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .day-chevron { display: flex; align-items: center; padding: 0 14px 0 0; color: var(--muted); font-size: 16px; transition: transform 0.25s; }
+  .day-card.open .day-chevron { transform: rotate(180deg); }
+  .day-body { display: none; border-top: 1px solid var(--border); }
+  .day-card.open .day-body { display: block; }
+
+  .section { padding: 14px 16px; border-bottom: 1px solid var(--border); }
+  .section:last-child { border-bottom: none; }
+  .section-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 10px; font-weight: 500; }
+
+  .train-item { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; }
+  .train-item:last-child { margin-bottom: 0; }
+  .train-time { font-family: 'Shippori Mincho', serif; font-size: 15px; font-weight: 600; color: var(--red); min-width: 48px; flex-shrink: 0; padding-top: 1px; }
+  .train-detail { flex: 1; }
+  .train-name { font-weight: 500; font-size: 14px; color: var(--ink); }
+  .train-sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .train-badge { display: inline-block; padding: 2px 8px; border-radius: 100px; font-size: 11px; font-weight: 500; margin-top: 5px; }
+  .badge-book { background: var(--red-light); color: var(--red); }
+  .badge-suica { background: var(--teal-light); color: var(--teal); }
+  .badge-taxi { background: var(--gold-light); color: var(--gold); }
+  .badge-walk { background: var(--blue-light); color: var(--blue); }
+  .badge-res { background: #f0e8f5; color: #6a2a8a; }
+
+  .hotel-block { display: flex; gap: 12px; align-items: flex-start; }
+  .hotel-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+  .hotel-name { font-weight: 600; font-size: 14px; }
+  .hotel-times { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .hotel-address { font-size: 12px; color: var(--teal); margin-top: 2px; }
+
+  .activity-slot { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+  .activity-slot:last-child { margin-bottom: 0; }
+  .activity-time { font-size: 12px; color: var(--muted); min-width: 70px; flex-shrink: 0; padding-top: 2px; font-weight: 500; }
+  .activity-content { flex: 1; }
+  .activity-title { font-size: 14px; font-weight: 500; }
+  .activity-note { font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.5; }
+  .activity-res { font-size: 11px; color: #6a2a8a; font-weight: 600; background: #f0e8f5; padding: 2px 8px; border-radius: 100px; display: inline-block; margin-top: 4px; }
+
+  .tip-item { display: flex; gap: 10px; margin-bottom: 8px; align-items: flex-start; }
+  .tip-item:last-child { margin-bottom: 0; }
+  .tip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; margin-top: 7px; }
+  .tip-text { font-size: 13px; color: var(--ink); line-height: 1.5; }
+  .tip-text a { color: var(--teal); font-weight: 500; }
+  .tip-text strong { color: var(--ink); }
+
+  .book-link { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; background: var(--red); color: white; border-radius: 8px; font-size: 13px; font-weight: 500; text-decoration: none; margin-top: 10px; transition: opacity 0.2s; }
+  .book-link:hover { opacity: 0.85; }
+  .book-link-alt { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; background: transparent; color: var(--teal); border: 1.5px solid var(--teal); border-radius: 8px; font-size: 13px; font-weight: 500; text-decoration: none; margin-top: 10px; margin-left: 8px; transition: all 0.2s; }
+  .book-link-alt:hover { background: var(--teal); color: white; }
+
+  .fare-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  .fare-table td { padding: 5px 0; border-bottom: 1px solid var(--border); }
+  .fare-table tr:last-child td { border-bottom: none; font-weight: 600; }
+  .fare-table td:last-child { text-align: right; color: var(--teal); font-weight: 500; }
+
+  .city-divider { display: flex; align-items: center; gap: 12px; margin: 24px 0 12px; }
+  .city-divider-line { flex: 1; height: 1px; background: var(--border); }
+  .city-divider-label { font-family: 'Shippori Mincho', serif; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; white-space: nowrap; }
+
+  .checklist-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+  .checklist-item:last-child { border-bottom: none; }
+  .check-box { width: 20px; height: 20px; border: 2px solid var(--border); border-radius: 4px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all 0.15s; background: white; margin-top: 2px; font-size: 12px; }
+  .checklist-item.checked .check-box { background: var(--teal); border-color: var(--teal); color: white; }
+  .check-label { font-size: 13px; flex: 1; line-height: 1.5; }
+  .checklist-item.checked .check-label { text-decoration: line-through; color: var(--muted); }
+
+  footer { background: var(--ink); color: rgba(245,240,232,0.5); text-align: center; font-size: 12px; padding: 16px; position: fixed; bottom: 0; left: 0; right: 0; }
+  .footer-rate { color: rgba(245,240,232,0.7); font-weight: 500; }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="header-title">Japan Family Trip</div>
+      <div class="header-subtitle">April 3–16, 2026 · Family of 4</div>
+    </div>
+    <div class="jp-char">日本</div>
+  </div>
+</header>
+
+<div class="city-nav">
+  <div class="city-nav-inner">
+    <button class="city-pill active" onclick="jumpTo('tokyo1', this)">🗼 Tokyo</button>
+    <button class="city-pill" onclick="jumpTo('kyoto', this)">⛩ Kyoto</button>
+    <button class="city-pill" onclick="jumpTo('kanazawa', this)">🏯 Kanazawa</button>
+    <button class="city-pill" onclick="jumpTo('tokyo2', this)">🌊 Tokyo Bay</button>
+    <button class="city-pill" onclick="jumpTo('essentials', this)">📋 Checklist</button>
+  </div>
+</div>
+
+<main>
+
+  <!-- INFO BANNER -->
+  <div class="alert-banner" style="background:var(--teal-light); border-color:var(--teal);">
+    <div class="alert-icon">🏎</div>
+    <div>
+      <div class="alert-title" style="color:var(--teal);">Harbor Circuit Makuhari — no licence needed!</div>
+      <div class="alert-text">Closed circuit karting at AEON Mall Makuhari Shintoshin. <strong>No driving licence required</strong> — all ages welcome, including the 14-year-old. Kids' course also available. Walk-in, no reservation needed. <a href="https://www.harbor-circuit.com/makuhari-about?lang=en" target="_blank" style="color:var(--teal); font-weight:500;">→ harbor-circuit.com</a></div>
+    </div>
+  </div>
+
+  <div class="luggage-banner">
+    <div class="luggage-icon">🐱</div>
+    <div>
+      <div class="luggage-title">Takkyubin — travel hands-free</div>
+      <div class="luggage-text">Send suitcases hotel-to-hotel overnight. Drop off at reception by noon the day before travel. ~¥1,650–3,000 per bag (~€9–16). <a href="https://www.global.yamato.co.jp/en/" target="_blank">→ global.yamato.co.jp/en</a></div>
+    </div>
+  </div>
+
+  <!-- TOKYO 1 -->
+  <div class="city-divider" id="tokyo1">
+    <div class="city-divider-line"></div>
+    <div class="city-divider-label">🗼 Tokyo · Bamba Hotel</div>
+    <div class="city-divider-line"></div>
+  </div>
+
+  <!-- Apr 3 -->
+  <div class="day-card" id="day-apr3">
+    <div class="day-header" onclick="toggle('day-apr3')">
+      <div class="day-date-block arrival">
+        <div class="day-num">3</div>
+        <div class="day-month">April</div>
+      </div>
+      <div class="day-info">
+        <div class="day-label">Thursday · Arrival</div>
+        <div class="day-title">Haneda → Bamba Hotel</div>
+        <div class="day-summary">✈ Land 13:50 · Hotel ~16:00</div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="section">
+        <div class="section-label">✈ Arrival</div>
+        <div class="train-item">
+          <div class="train-time">13:50</div>
+          <div class="train-detail">
+            <div class="train-name">Land at Haneda Airport</div>
+            <div class="train-sub">Allow ~60–75 min for immigration, baggage claim and getting to the train. International terminal = Terminal 3.</div>
+          </div>
+        </div>
+        <div class="train-item">
+          <div class="train-time">On arrival</div>
+          <div class="train-detail">
+            <div class="train-name">Buy 4 Welcome Suica cards</div>
+            <div class="train-sub">At the Keikyu station machines in the arrivals hall. Load ¥3,000–5,000 (~€16–27) per card. Or set up digital Suica in Apple/Google Wallet beforehand.</div>
+            <span class="train-badge badge-suica">Do this first</span>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">🚆 Haneda → Shimbamba</div>
+        <div class="train-item">
+          <div class="train-time">~15:00</div>
+          <div class="train-detail">
+            <div class="train-name">Keikyu Airport Line → Shinagawa (KK01)</div>
+            <div class="train-sub">Follow "Keikyu Line" signs in arrivals. Take any train toward Shinagawa. ~17 min · ¥330 (~€1.80)</div>
+            <span class="train-badge badge-suica">Tap Suica</span>
+          </div>
+        </div>
+        <div class="train-item">
+          <div class="train-time">~15:20</div>
+          <div class="train-detail">
+            <div class="train-name">Shinagawa → Shimbamba (KK03)</div>
+            <div class="train-sub">Switch to Local Uraga-bound Keikyu train. Two stops south. ~3 min · ¥170 (~€0.90)</div>
+            <span class="train-badge badge-suica">Tap Suica</span>
+          </div>
+        </div>
+        <div class="train-item">
+          <div class="train-time">~15:25</div>
+          <div class="train-detail">
+            <div class="train-name">30-second walk → Bamba Hotel</div>
+            <div class="train-sub">Check-in from 16:00. Luggage can be left if you arrive early.</div>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">🏨 Hotel</div>
+        <div class="hotel-block">
+          <div class="hotel-icon">🏠</div>
+          <div>
+            <div class="hotel-name">Bamba Hotel</div>
+            <div class="hotel-times">Check-in: from 16:00 · Check-out: 11:00</div>
+            <div class="hotel-address">1-1-2 Minamishinagawa · 30 sec from Shimbamba station</div>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">📅 Evening plan</div>
+        <div class="activity-slot">
+          <div class="activity-time">16:00</div>
+          <div class="activity-content">
+            <div class="activity-title">Check in, freshen up</div>
+          </div>
+        </div>
+        <div class="activity-slot">
+          <div class="activity-time">Evening</div>
+          <div class="activity-content">
+            <div class="activity-title">Explore Kitashinagawa neighbourhood</div>
+            <div class="activity-note">Old Tōkaidō road is steps from the hotel — casual local restaurants, convenience stores. Easy first evening after a long flight. Don't overdo it!</div>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">💡 Tips</div>
+        <div class="tip-item"><div class="tip-dot"></div><div class="tip-text">Withdraw yen at the 7-Eleven ATM on arrival — most reliable ATM in Japan for foreign cards.</div></div>
+        <div class="tip-item"><div class="tip-dot"></div><div class="tip-text">Jet lag tip: stay awake until at least 21:00 local time to reset your body clock faster.</div></div>
+        <div class="tip-item"><div class="tip-dot"></div><div class="tip-text">Total transit time Haneda → Bamba: ~35 min once you're through arrivals. Very smooth first journey.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Apr 4 -->
+  <div class="day-card" id="day-apr4">
+    <div class="day-header" onclick="toggle('day-apr4')">
+      <div class="day-date-block free">
+        <div class="day-num">4</div>
+        <div class="day-month">April</div>
+      </div>
+      <div class="day-info">
+        <div class="day-label">Saturday · Tokyo</div>
+        <div class="day-title">All day with tour guide Scott</div>
+        <div class="day-summary">Full day guided tour of Tokyo</div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="section">
+        <div class="section-label">📅 Day plan</div>
+        <div class="activity-slot">
+          <div class="activity-time">All day</div>
+          <div class="activity-content">
+            <div class="activity-title">Tokyo guided tour with Scott</div>
+            <div class="activity-note">Full day city exploration with your private guide.</div>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">💡 Tips</div>
+        <div class="tip-item"><div class="tip-dot"></div><div class="tip-text">Ask Scott about the best local restaurants nearby Bamba Hotel for dinner.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Apr 5 -->
+  <div class="day-card" id="day-apr5">
+    <div class="day-header" onclick="toggle('day-apr5')">
+      <div class="day-date-block">
+        <div class="day-num">5</div>
+        <div class="day-month">April</div>
+      </div>
+      <div class="day-info">
+        <div class="day-label">Sunday · Tokyo</div>
+        <div class="day-title">Shibuya + Kapi Neko Cafe</div>
+        <div class="day-summary">🐱 Reservation at 17:00</div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="section">
+        <div class="section-label">📅 Day plan</div>
+        <div class="activity-slot">
+          <div class="activity-time">Morning</div>
+          <div class="activity-content">
+            <div class="activity-title">Explore Shibuya</div>
+            <div class="activity-note">Shibuya Crossing, Hachiko statue, Shibuya Sky observation deck (book in advance). Take Keikyu from Shimbamba to Shinagawa, then Yamanote Line to Shibuya (~30 min, ¥300 / ~€1.60).</div>
+          </div>
+        </div>
+        <div class="activity-slot">
+          <div class="activity-time">Afternoon</div>
+          <div class="activity-content">
+            <div class="activity-title">Continue exploring Shibuya / Harajuku area</div>
+          </div>
+        </div>
+        <div class="activity-slot">
+          <div class="activity-time">17:00</div>
+          <div class="activity-content">
+            <div class="activity-title">Kapi Neko — cat & capybara café</div>
+            <div class="activity-note">Reservation confirmed. Allow 30 min travel from Shibuya beforehand. Check exact address in your booking confirmation.</div>
+            <div class="activity-res">📌 Reservation 17:00</div>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">💡 Tips</div>
+        <div class="tip-item"><div class="tip-dot"></div><div class="tip-text">Sunday = Shibuya at its liveliest. Crowds peak around Shibuya Crossing all day. Go early for calmer photos.</div></div>
+        <div class="tip-item"><div class="tip-dot"></div><div class="tip-text">Ura-Harajuku (Takeshita Street nearby) is great for the kids — quirky shops and crepes.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Apr 6 -->
+  <div class="day-card" id="day-apr6">
+    <div class="day-header" onclick="toggle('day-apr6')">
+      <div class="day-date-block free">
+        <div class="day-num">6</div>
+        <div class="day-month">April</div>
+      </div>
+      <div class="day-info">
+        <div class="day-label">Monday · Tokyo</div>
+        <div class="day-title">Relaxed morning + afternoon with Scott</div>
+        <div class="day-summary">Optional Tsukiji market in the morning</div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="section">
+        <div class="section-label">📅 Day plan</div>
+        <div class="activity-slot">
+          <div class="activity-time">Morning</div>
+          <div class="activity-content">
+            <div class="activity-title">Relax OR Tsukiji Outer Market</div>
+            <div class="activity-note">Tsukiji outer market is 10 min by train from Shimbamba (Keikyu to Sengakuji, Toei Asakusa line to Tsukiji-shijo, ¥280 / ~€1.50). Best before 10am when stalls are still lively. Try fresh sushi, tamagoyaki and street snacks.</div>
+          </div>
+        </div>
+        <div class="activity-slot">
+          <div class="activity-time">Afternoon</div>
+          <div class="activity-content">
+            <div class="activity-title">Tokyo guided tour with Scott</div>
+            <div class="activity-note">Second session with your guide — confirm timing with Scott.</div>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">💡 Tips</div>
+        <div class="tip-item"><div class="tip-dot"></div><div class="tip-text"><strong>Tonight:</strong> Ask Bamba Hotel to ship suitcases to Eigetsu Kyoto via Takkyubin. Drop off by noon tomorrow (Apr 7). Travel to Fuji and then Kyoto with just day bags.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Apr 7 -->
+  <div class="day-card" id="day-apr7">
+    <div class="day-header" onclick="toggle('day-apr7')">
+      <div class="day-date-block">
+        <div class="day-num">7</div>
+        <div class="day-month">April</div>
+      </div>
+      <div class="day-info">
+        <div class="day-label">Tuesday · Day trip</div>
+        <div class="day-title">Mount Fuji · Oshino Hakkai</div>
+        <div class="day-summary">Quiet scenic village + Lake Kawaguchiko</div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="section">
+        <div class="section-label">🚆 Getting there</div>
+        <div class="train-item">
+          <div class="train-time">~07:30</div>
+          <div class="train-detail">
+            <div class="train-name">Shimbamba → Shinagawa → Shinjuku</div>
+            <div class="train-sub">Keikyu then Yamanote Line · ~30 min · ¥310 (~€1.70)</div>
+            <span class="train-badge badge-suica">Tap Suica</span>
+          </div>
+        </div>
+        <div class="train-item">
+          <div class="train-time">~08:00</div>
+          <div class="train-detail">
+            <div class="train-name">Shinjuku → Otsuki → Kawaguchiko</div>
+            <div class="train-sub">JR Chuo Limited Express + Fujikyu Railway · ~2h · ~¥2,600 (~€14) each</div>
+            <span class="train-badge badge-suica">Tap Suica</span>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">📅 Day plan</div>
+        <div class="activity-slot">
+          <div class="activity-time">~10:00</div>
+          <div class="activity-content">
+            <div class="activity-title">Arakurayama Sengen Park</div>
+            <div class="activity-note">Chureito Pagoda with Fuji backdrop — iconic view. Steep stairs (398 steps) but worth it. Take bus from Kawaguchiko station.</div>
+          </div>
+        </div>
+        <div class="activity-slot">
+          <div class="activity-time">~12:00</div>
+          <div class="activity-content">
+            <div class="activity-title">★ Oshino Hakkai — quiet Fuji village</div>
+            <div class="activity-note">8 crystal-clear spring ponds fed by Fuji snowmelt, thatched-roof houses, traditional watermill. UNESCO World Heritage site. Much quieter than Kawaguchiko. Bus from Kawaguchiko station (~20 min). Try kusa-mochi rice cakes and drink spring water straight from the source.</div>
+          </div>
+        </div>
+        <div class="activity-slot">
+          <div class="activity-time">Afternoon</div>
+          <div class="activity-content">
+            <div class="activity-title">Lake Kawaguchiko — Oishi Park</div>
+            <div class="activity-note">Open lakeside park with direct Fuji view. In early April, pink moss phlox and tulips bloom. Calm walking path along the shore. Great family lunch spot nearby.</div>
+          </div>
+        </div>
+        <div class="activity-slot">
+          <div class="activity-time">Evening</div>
+          <div class="activity-content">
+            <div class="activity-title">Return to Tokyo</div>
+            <div class="activity-note">Last train back to Shinjuku ~20:00. Sleep at Bamba Hotel (check-out tomorrow).</div>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">💡 Tips</div>
+        <div class="tip-item"><div class="tip-dot"></div><div class="tip-text">Fuji is often cloud-covered by mid-afternoon — go to the Pagoda and Oshino Hakkai early for best views. Clear mornings in April are common.</div></div>
+        <div class="tip-item"><div class="tip-dot"></div><div class="tip-text">A <strong>guided day tour from Shinjuku</strong> is also a great hassle-free option for families, especially with luggage to manage the next morning. Check <a href="https://www.klook.com" target="_blank">Klook</a> or <a href="https://www.viator.com" target="_blank">Viator</a>.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KYOTO -->
+  <div class="city-divider" id="kyoto">
+    <div class="city-divider-line"></div>
+    <div class="city-divider-label">⛩ Kyoto · Eigetsu</div>
+    <div class="city-divider-line"></div>
+  </div>
+
+  <!-- Apr 8 -->
+  <div class="day-card" id="day-apr8">
+    <div class="day-header" onclick="toggle('day-apr8')">
+      <div class="day-date-block travel">
+        <div class="day-num">8</div>
+        <div class="day-month">April</div>
+      </div>
+      <div class="day-info">
+        <div class="day-label">Wednesday · Travel + Kyoto</div>
+        <div class="day-title">Tokyo → Kyoto + Sumo experience</div>
+        <div class="day-summary">Nozomi 135 · 09:07 dep · 11:15 arr · 🥋 Sumo 19:00</div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="section">
+        <div class="section-label">🚆 Journey to Kyoto</div>
+        <div class="train-item">
+          <div class="train-time">07:30</div>
+          <div class="train-detail"><div class="train-name">Bamba Hotel → Shimbamba → Shinagawa</div><div class="train-sub">30 sec walk + Keikyu Local 3 min · ¥170 (~€0.90)</div></div>
+        </div>
+        <div class="train-item">
+          <div class="train-time">09:07</div>
+          <div class="train-detail">
+            <div class="train-name">Shinagawa → Kyoto · Nozomi 135</div>
+            <div class="train-sub">Arrives Kyoto 11:15 · Car 11 · Seats 8-A, 8-B, 8-C, 8-D · Non-smoking</div>
+            <div class="train-sub">Reservation No. 46821</div>
+            <span class="train-badge" style="background:#e0f0ef;color:#1a6b6b;">✅ Booked</span>
+          </div>
+        </div>
+        <div class="train-item">
+          <div class="train-time">11:15</div>
+          <div class="train-detail"><div class="train-name">Arrive Kyoto Station → Higashiyama (T10)</div><div class="train-sub">Karasuma subway → Karasuma-Oike → Tozai east · ¥260 (~€1.40) · ~15 min</div><span class="train-badge badge-suica">Tap Suica</span></div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">💴 Fares · Shinagawa → Kyoto (family)</div>
+        <table class="fare-table">
+          <tr><td>3 × adult</td><td>¥14,170 × 3 = ¥42,510 (~€230)</td></tr>
+          <tr><td>1 × child 11y</td><td>¥7,085 (~€38)</td></tr>
+          <tr><td>Total</td><td>¥49,595 (~€268)</td></tr>
+        </table>
+      </div>
+      <div class="section">
+        <div class="section-label">🏨 Hotel</div>
+        <div class="hotel-block">
+          <div class="hotel-icon">🏯</div>
+          <div>
+            <div class="hotel-name">Eigetsu · Kyoto</div>
+            <div class="hotel-times">Check-in: from 16:00 · Check-out: 11:00</div>
+            <div class="hotel-address">3-min walk from Higashiyama station (T10)</div>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">📅 Day plan</div>
+        <div class="activity-slot">
+          <div class="activity-time">Noon–16:00</div>
+          <div class="activity-content">
+            <div class="activity-title">Explore Higashiyama neighbourhood</div>
+            <div class="activity-note">Sannenzaka & Ninenzaka lanes, Yasaka shrine — right on your doorstep.</div>
+          </div>
+        </div>
+        <div class="activity-slot">
+          <div class="activity-time">16:00</div>
+          <div class="activity-content"><div class="activity-title">Check in to Eigetsu</div></div>
+        </div>
+        <div class="activity-slot">
+          <div class="activity-time">19:00</div>
+          <div class="activity-content">
+            <div class="activity-title">Sumo experience</div>
+            <div class="activity-note">Confirm exact location in your booking. From Eigetsu: likely 15–20 min by taxi or subway. Allow 30 min travel time.</div>
+            <div class="activity-res">📌 Reservation 19:00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Apr 9 -->
+  <div class="day-card" id="day-apr9">
+    <div class="day-header" onclick="toggle('day-apr9')">
+      <div class="day-date-block">
+        <div class="day-num">9</div>
+        <div class="day-month">April</div>
+      </div>
+      <div class="day-info">
+        <div class="day-label">Thursday · Kyoto</div>
+        <div class="day-title">City bike tour + Nishiki market</div>
+        <div class="day-summary">🚲 Bike tour 10:00–13:00</div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="section">
+        <div class="section-label">📅 Day plan</div>
+        <div class="activity-slot">
+          <div class="activity-time">10:00–13:00</div>
+          <div class="activity-content">
+            <div class="activity-title">City bike tour</div>
+            <div class="activity-note">Reservation confirmed. Check your booking for meeting point — likely Kyoto Station or city centre. Allow 20 min travel from Eigetsu.</div>
+            <div class="activity-res">📌 Reservation 10:00–13:00</div>
+          </div>
+        </div>
+        <div class="activity-slot">
+          <div class="activity-time">13:30</div>
+          <div class="activity-content">
+            <div class="activity-title">Lunch around the tour end point</div>
+          </div>
+        </div>
+        <div class="activity-slot">
+          <div class="activity-time">Afternoon</div>
+          <div class="activity-content">
+            <div class="activity-title">Nishiki Food Market</div>
+            <div class="activity-note">"Kyoto's Kitchen" — 400-year-old covered market. Try pickles, fresh tofu, skewers and Kyoto sweets. Take Tozai subway to Karasuma or walk from central Kyoto. ~5 min walk from Karasuma subway station.</div>
+          </div>
+        </div>
+        <div class="activity-slot">
+          <div class="activity-time">Evening</div>
+          <div class="activity-content">
+            <div class="activity-title">Gion district at dusk</div>
+            <div class="activity-note">10 min walk from Eigetsu — prime time to spot geisha (maiko) heading to evening appointments.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Apr 10 - Nara -->
+  <div class="day-card" id="day-apr10">
+    <div class="day-header" onclick="toggle('day-apr10')">
+      <div class="day-date-block">
+        <div class="day-num">10</div>
+        <div class="day-month">April</div>
+      </div>
+      <div class="day-info">
+        <div class="day-label">Friday · Day trip</div>
+        <div class="day-title">Kyoto → Nara → Kyoto</div>
+        <div class="day-summary">JR Miyakoji Rapid · 45 min each way</div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="section">
+        <div class="section-label">🚆 Getting there</div>
+        <div class="train-item">
+          <div class="train-time">~09:00</div>
+          <div class="train-detail">
+            <div class="train-name">Higashiyama → Kyoto Station → Nara</div>
+            <div class="train-sub">Tozai + Karasuma subway to Kyoto Station (¥260 / ~€1.40), then JR Miyakoji Rapid to Nara (45 min, ¥720 / ~€3.90). Trains every 30 min.</div>
+            <span class="train-badge badge-suica">Tap Suica — no booking needed</span>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">📅 Day plan</div>
+        <div class="activity-slot">
+          <div class="activity-time">~10:00</div>
+          <div class="activity-content">
+            <div class="activity-title">Nara Park — deer & Tōdai-ji temple</div>
+            <div class="activity-note">Buy deer crackers (shika senbei) at park entrance stalls — the deer are famously bold! Tōdai-ji houses Japan's largest bronze Buddha (¥600 / ~€3.25 entry).</div>
+          </div>
+        </div>
+        <div class="activity-slot">
+          <div class="activity-time">Afternoon</div>
+          <div class="activity-content">
+            <div class="activity-title">Kasuga Taisha Shrine + Naramachi old town</div>
+            <div class="activity-note">Ancient Shinto shrine in the forest, then wander the old merchant quarter for lunch and traditional crafts.</div>
+          </div>
+        </div>
+        <div class="activity-slot">
+          <div class="activity-time">~17:00</div>
+          <div class="activity-content">
+            <div class="activity-title">Return to Kyoto</div>
+            <div class="activity-note">JR Miyakoji Rapid back — last convenient return ~21:00.</div>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">💴 Fares · Round trip family</div>
+        <table class="fare-table">
+          <tr><td>3 × adult (×2 ways)</td><td>¥4,320 (~€23)</td></tr>
+          <tr><td>1 × child 11y (×2 ways)</td><td>¥720 (~€4)</td></tr>
+          <tr><td>Total</td><td>¥5,040 (~€27)</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Apr 11 - Osaka -->
+  <div class="day-card" id="day-apr11">
+    <div class="day-header" onclick="toggle('day-apr11')">
+      <div class="day-date-block">
+        <div class="day-num">11</div>
+        <div class="day-month">April</div>
+      </div>
+      <div class="day-info">
+        <div class="day-label">Saturday · Day trip</div>
+        <div class="day-title">Kyoto → Osaka → Kyoto</div>
+        <div class="day-summary">Keihan Line · ~55 min each way</div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="section">
+        <div class="section-label">🚆 Getting there</div>
+        <div class="train-item">
+          <div class="train-time">~09:00</div>
+          <div class="train-detail">
+            <div class="train-name">Sanjo-Keihan → Yodoyabashi (Osaka)</div>
+            <div class="train-sub">5-min walk from Eigetsu to Sanjo-Keihan station. Keihan Main Line Limited Express · ~55 min · ¥410 (~€2.20). Trains every 10–15 min.</div>
+            <span class="train-badge badge-suica">Tap Suica — no booking needed</span>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">📅 Day plan</div>
+        <div class="activity-slot">
+          <div class="activity-time">Morning</div>
+          <div class="activity-content">
+            <div class="activity-title">Your activities here</div>
+          </div>
+        </div>
+        <div class="activity-slot">
+          <div class="activity-time">Afternoon</div>
+          <div class="activity-content">
+            <div class="activity-title">Dotonbori — street food</div>
+            <div class="activity-note">Japan's food capital: takoyaki, okonomiyaki, kushikatsu. Glico Running Man, Ebisu Bridge, neon canal walks.</div>
+          </div>
+        </div>
+        <div class="activity-slot">
+          <div class="activity-time">Evening</div>
+          <div class="activity-content">
+            <div class="activity-title">Return via Keihan Line to Kyoto</div>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">💴 Fares · Round trip family</div>
+        <table class="fare-table">
+          <tr><td>3 × adult (×2 ways)</td><td>¥2,460 (~€13)</td></tr>
+          <tr><td>1 × child 11y (×2 ways)</td><td>¥420 (~€2)</td></tr>
+          <tr><td>Total</td><td>¥2,880 (~€16)</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Apr 12 -->
+  <div class="day-card" id="day-apr12">
+    <div class="day-header" onclick="toggle('day-apr12')">
+      <div class="day-date-block free">
+        <div class="day-num">12</div>
+        <div class="day-month">April</div>
+      </div>
+      <div class="day-info">
+        <div class="day-label">Sunday · Kyoto</div>
+        <div class="day-title">Relaxed morning + Bamboo forest</div>
+        <div class="day-summary">Arashiyama afternoon + Kodai-ji quiet alternative</div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="section">
+        <div class="section-label">📅 Day plan</div>
+        <div class="activity-slot">
+          <div class="activity-time">Until noon</div>
+          <div class="activity-content">
+            <div class="activity-title">Relax, late breakfast, stroll Higashiyama</div>
+          </div>
+        </div>
+        <div class="activity-slot">
+          <div class="activity-time">13:00</div>
+          <div class="activity-content">
+            <div class="activity-title">★ Kodai-ji Temple — quiet bamboo grove (recommended)</div>
+            <div class="activity-note">Just 5–6 min walk from Eigetsu. Beautiful Zen temple with a small bamboo grove that stays much less crowded than Arashiyama, even at peak hour. ¥600–800 (~€3.25–4.35) entry. Cherry blossoms also bloom here in April.</div>
+          </div>
+        </div>
+        <div class="activity-slot">
+          <div class="activity-time">15:00</div>
+          <div class="activity-content">
+            <div class="activity-title">Arashiyama Bamboo Grove (optional — expect crowds)</div>
+            <div class="activity-note">If you want the iconic grove, go for it — just adjust expectations. Take bus 28 from Kyoto Station (~55 min) or JR Sagano Line to Saga-Arashiyama (~30 min from Kyoto Station). Pair with Tenryu-ji temple garden (¥500 / ~€2.70).</div>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">💡 Tips</div>
+        <div class="tip-item"><div class="tip-dot"></div><div class="tip-text"><strong>Tonight:</strong> Ask Eigetsu to send bags to Utaimachi Kanazawa via Takkyubin. Drop off at reception by tomorrow noon. Travel to Kanazawa with day bags only.</div></div>
+        <div class="tip-item"><div class="tip-dot"></div><div class="tip-text">Nijo Castle is a great quiet option if you prefer history over nature — 30 min by subway from Eigetsu.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KANAZAWA -->
+  <div class="city-divider" id="kanazawa">
+    <div class="city-divider-line"></div>
+    <div class="city-divider-label">🏯 Kanazawa · Utaimachi</div>
+    <div class="city-divider-line"></div>
+  </div>
+
+  <!-- Apr 13 -->
+  <div class="day-card" id="day-apr13">
+    <div class="day-header" onclick="toggle('day-apr13')">
+      <div class="day-date-block travel">
+        <div class="day-num">13</div>
+        <div class="day-month">April</div>
+      </div>
+      <div class="day-info">
+        <div class="day-label">Monday · Travel day</div>
+        <div class="day-title">Kyoto → Kanazawa</div>
+        <div class="day-summary">Thunder-Bird 9 · 09:11 dep · Kanazawa 11:01 arr</div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="section">
+        <div class="section-label">🚆 Journey</div>
+        <div class="train-item">
+          <div class="train-time">07:30</div>
+          <div class="train-detail"><div class="train-name">Higashiyama → Kyoto Station</div><div class="train-sub">Tozai + Karasuma subway · ~15 min · ¥260 (~€1.40)</div></div>
+        </div>
+        <div class="train-item">
+          <div class="train-time">09:11</div>
+          <div class="train-detail">
+            <div class="train-name">Kyoto → Tsuruga · Thunder-Bird 9</div>
+            <div class="train-sub">Arrives Tsuruga 10:03 · Car 2 · Seats 14-A, 14-B, 15-A, 15-B · Non-smoking</div>
+            <div class="train-sub">Reservation No. 42190</div>
+            <span class="train-badge" style="background:#e0f0ef;color:#1a6b6b;">✅ Booked</span>
+          </div>
+        </div>
+        <div class="train-item">
+          <div class="train-time">10:03</div>
+          <div class="train-detail">
+            <div class="train-name">Transfer at Tsuruga · 15 min</div>
+            <div class="train-sub">Stay on platform — Tsurugi 10 departs 10:18 from same station</div>
+            <span class="train-badge badge-walk">15 min transfer</span>
+          </div>
+        </div>
+        <div class="train-item">
+          <div class="train-time">10:18</div>
+          <div class="train-detail">
+            <div class="train-name">Tsuruga → Kanazawa · Tsurugi 10</div>
+            <div class="train-sub">Arrives Kanazawa 11:01 · Car 3 · Seats 13-D, 13-E, 14-D, 14-E · Non-smoking</div>
+            <span class="train-badge" style="background:#e0f0ef;color:#1a6b6b;">✅ Booked</span>
+          </div>
+        </div>
+        <div class="train-item">
+          <div class="train-time">11:01</div>
+          <div class="train-detail"><div class="train-name">Arrive Kanazawa → Taxi to Utaimachi</div><div class="train-sub">~15 min taxi to Higashi Chaya district</div><span class="train-badge badge-taxi">Taxi</span></div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">🏨 Hotel</div>
+        <div class="hotel-block">
+          <div class="hotel-icon">🏮</div>
+          <div>
+            <div class="hotel-name">Utaimachi · Kanazawa</div>
+            <div class="hotel-times">Check-in: from 16:00 · Check-out: 11:00</div>
+            <div class="hotel-address">Higashi Chaya district · 15 min taxi from station</div>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">📅 Day plan</div>
+        <div class="activity-slot">
+          <div class="activity-time">10:30–16:00</div>
+          <div class="activity-content">
+            <div class="activity-title">Higashi Chaya district & Omicho Market</div>
+            <div class="activity-note">Traditional teahouse streets right outside your door. Omicho Market is 15 min walk — Japan's best covered fresh seafood market for lunch.</div>
+          </div>
+        </div>
+        <div class="activity-slot">
+          <div class="activity-time">Afternoon</div>
+          <div class="activity-content"><div class="activity-title">Your activities here</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Apr 14 -->
+  <div class="day-card" id="day-apr14">
+    <div class="day-header" onclick="toggle('day-apr14')">
+      <div class="day-date-block free">
+        <div class="day-num">14</div>
+        <div class="day-month">April</div>
+      </div>
+      <div class="day-info">
+        <div class="day-label">Tuesday · Kanazawa</div>
+        <div class="day-title">Full day Kanazawa</div>
+        <div class="day-summary">Kenroku-en · Castle · Katamachi</div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="section">
+        <div class="section-label">📅 Day plan</div>
+        <div class="activity-slot">
+          <div class="activity-time">Morning</div>
+          <div class="activity-content">
+            <div class="activity-title">Kenroku-en Garden</div>
+            <div class="activity-note">One of Japan's top 3 landscape gardens. Cherry blossoms peak early-to-mid April. 20 min walk from Utaimachi.</div>
+          </div>
+        </div>
+        <div class="activity-slot">
+          <div class="activity-time">Midday</div>
+          <div class="activity-content">
+            <div class="activity-title">Kanazawa Castle Park</div>
+            <div class="activity-note">Adjacent to Kenroku-en, free entry to the grounds.</div>
+          </div>
+        </div>
+        <div class="activity-slot">
+          <div class="activity-time">Afternoon</div>
+          <div class="activity-content"><div class="activity-title">Your activities here</div></div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">💡 Tips</div>
+        <div class="tip-item"><div class="tip-dot"></div><div class="tip-text"><strong>Tonight:</strong> Ask Utaimachi to ship bags to La Vista Tokyo Bay via Takkyubin. Drop off by tomorrow morning. Travel to Tokyo hands-free.</div></div>
+        <div class="tip-item"><div class="tip-dot"></div><div class="tip-text">21st Century Museum of Contemporary Art is excellent for families — many free outdoor installations. 10 min walk from Kenroku-en.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOKYO BAY -->
+  <div class="city-divider" id="tokyo2">
+    <div class="city-divider-line"></div>
+    <div class="city-divider-label">🌊 Tokyo Bay · La Vista</div>
+    <div class="city-divider-line"></div>
+  </div>
+
+  <!-- Apr 15 -->
+  <div class="day-card" id="day-apr15">
+    <div class="day-header" onclick="toggle('day-apr15')">
+      <div class="day-date-block travel">
+        <div class="day-num">15</div>
+        <div class="day-month">April</div>
+      </div>
+      <div class="day-info">
+        <div class="day-label">Wednesday · Travel + Tokyo</div>
+        <div class="day-title">Kanazawa → Tokyo Bay · Split afternoon</div>
+        <div class="day-summary">Kagayaki 506 · 09:07 dep · Tokyo 11:36 arr · 🏎 🦉 🛍</div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="section">
+        <div class="section-label">🚆 Journey to Tokyo</div>
+        <div class="train-item">
+          <div class="train-time">~08:30</div>
+          <div class="train-detail"><div class="train-name">Taxi: Utaimachi → Kanazawa Station</div><div class="train-sub">~15 min · Allow extra time for luggage</div><span class="train-badge badge-taxi">Taxi</span></div>
+        </div>
+        <div class="train-item">
+          <div class="train-time">09:07</div>
+          <div class="train-detail">
+            <div class="train-name">Kanazawa → Tokyo Station · Kagayaki 506</div>
+            <div class="train-sub">Arrives Tokyo 11:36 · Car 10 · Seats 3-D, 3-E, 4-D, 4-E · Non-smoking</div>
+            <div class="train-sub">Reservation No. 43233</div>
+            <span class="train-badge" style="background:#e0f0ef;color:#1a6b6b;">✅ Booked</span>
+          </div>
+        </div>
+        <div class="train-item">
+          <div class="train-time">11:36</div>
+          <div class="train-detail"><div class="train-name">Tokyo Station → Shimbashi → Shijo-mae</div><div class="train-sub">Yamanote (8 min, ¥160 / ~€0.87) + Yurikamome (27 min, ¥390 / ~€2.11)</div><span class="train-badge badge-suica">Tap Suica</span></div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">🏨 Hotel</div>
+        <div class="hotel-block">
+          <div class="hotel-icon">🌊</div>
+          <div>
+            <div class="hotel-name">La Vista Tokyo Bay</div>
+            <div class="hotel-times">Check-in: from 16:00 · Check-out: 11:00</div>
+            <div class="hotel-address">Direct connection from Shijo-mae station</div>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">📅 Afternoon split</div>
+        <div class="activity-slot">
+          <div class="activity-time">~13:00</div>
+          <div class="activity-content">
+            <div class="activity-title">🏎 The boys — Harbor Circuit Makuhari</div>
+            <div class="activity-note">Closed outdoor circuit at AEON Mall Makuhari Shintoshin. 410m multi-level track with hairpin turns, tunnels and banks. <strong>No licence required</strong> — all ages including the 14-year-old. Kids course also on site. Walk-in, no advance booking needed.<br><br><strong>Getting there from La Vista:</strong> Toyosu Station (Yurakucho Line) → Shin-Kiba → JR Keiyō Line to Kaihimmakuhari (~40 min, ~¥700 / ~€3.80). Then ~15 min walk or short taxi to AEON Mall.<br><br>⚡ Allow ~45 min return to be back in Akihabara by 16:30 for the owl café.</div>
+            <div class="activity-res">📌 Walk-in · No booking needed · <a href="https://www.harbor-circuit.com/makuhari-about?lang=en" target="_blank" style="color:#6a2a8a;">harbor-circuit.com</a></div>
+          </div>
+        </div>
+        <div class="activity-slot">
+          <div class="activity-time">~13:00</div>
+          <div class="activity-content">
+            <div class="activity-title">🛍 The girls — Shopping</div>
+            <div class="activity-note">Options from Shijo-mae/Toyosu: <strong>Toyosu Lalaport</strong> — 5 min walk from La Vista, huge mall with 300+ shops; <strong>Ginza</strong> — Yurakucho Line from Toyosu, 10 min, ¥210 (~€1.15), premium brands; <strong>Shibuya</strong> — ~30 min by metro for youth fashion and department stores. Or join the boys at AEON Mall Makuhari (massive shopping mall directly next to the circuit).<br><br>⚡ Regroup in Akihabara by 16:30 for the owl café.</div>
+          </div>
+        </div>
+        <div class="activity-slot">
+          <div class="activity-time">16:30</div>
+          <div class="activity-content">
+            <div class="activity-title">Everyone → Akihabara</div>
+            <div class="activity-note">From Makuhari: Kaihimmakuhari → JR Keiyō Line to Akihabara (~35 min, ¥620 / ~€3.35). From Toyosu/Ginza/Shibuya: metro to Akihabara via various routes (~20–40 min).</div>
+          </div>
+        </div>
+        <div class="activity-slot">
+          <div class="activity-time">17:00</div>
+          <div class="activity-content">
+            <div class="activity-title">🦉 Owl Cafe Tokyo Akiba Fukurou</div>
+            <div class="activity-note">Handle and interact with real owls in Akihabara's famous owl café. Confirmed reservation at 17:00. Check your booking confirmation for the exact address — there are a few owl cafés in the area. Typically 60 min sessions.</div>
+            <div class="activity-res">📌 Reservation 17:00</div>
+          </div>
+        </div>
+        <div class="activity-slot">
+          <div class="activity-time">~18:15</div>
+          <div class="activity-content">
+            <div class="activity-title">Akihabara → La Vista, check in + hotel onsen</div>
+            <div class="activity-note">Akihabara → Shimbashi (JR Keiyō or Yamanote, ~15 min) → Yurikamome to Shijo-mae (~30 min). Rooftop onsen with Tokyo Bay views. ⚠️ Pool restricted to 12+ only. Onsen open to all ages.</div>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">💡 Tips — Harbor Circuit</div>
+        <div class="tip-item"><div class="tip-dot"></div><div class="tip-text"><strong>No licence, no booking needed</strong> — just show up. Open weekdays 12:00–21:30, weekends & holidays 10:00–21:30. Last entry 30 min before closing.</div></div>
+        <div class="tip-item"><div class="tip-dot"></div><div class="tip-text">The AEON Mall next to the circuit is massive — the girls could equally shop there and everyone regroups for a late lunch at the mall before heading back.</div></div>
+        <div class="tip-item"><div class="tip-dot"></div><div class="tip-text">Return to La Vista: Kaihimmakuhari → JR Keiyō Line → Shin-Kiba → Toyosu (Yurakucho Line) → Shijo-mae. ~45 min, ¥700 (~€3.80).</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Apr 16 -->
+  <div class="day-card" id="day-apr16">
+    <div class="day-header" onclick="toggle('day-apr16')">
+      <div class="day-date-block">
+        <div class="day-num">16</div>
+        <div class="day-month">April</div>
+      </div>
+      <div class="day-info">
+        <div class="day-label">Thursday · Final day + departure</div>
+        <div class="day-title">TeamLab Planets + Haneda ✈</div>
+        <div class="day-summary">🎨 TeamLab 10:00 · ✈ Haneda by 18:30</div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="section">
+        <div class="section-label">📅 Day plan</div>
+        <div class="activity-slot">
+          <div class="activity-time">11:00</div>
+          <div class="activity-content"><div class="activity-title">Check out La Vista — leave bags with reception</div></div>
+        </div>
+        <div class="activity-slot">
+          <div class="activity-time">10:00</div>
+          <div class="activity-content">
+            <div class="activity-title">TeamLab Planets · Toyosu</div>
+            <div class="activity-note">Immersive digital art installation. Reservation confirmed at 10:00. Walk from hotel: ~10 min to TeamLab Planets (Shin-Toyosu). Allow 1.5–2h inside. Tip: bring a waterproof bag for shoes — some rooms involve wading through water.</div>
+            <div class="activity-res">📌 Reservation 10:00</div>
+          </div>
+        </div>
+        <div class="activity-slot">
+          <div class="activity-time">~12:30</div>
+          <div class="activity-content">
+            <div class="activity-title">Lunch near Toyosu / Lalaport</div>
+          </div>
+        </div>
+        <div class="activity-slot">
+          <div class="activity-time">~14:00</div>
+          <div class="activity-content">
+            <div class="activity-title">Pick up bags from La Vista & head to airport</div>
+            <div class="activity-note">⚡ Depart Shijo-mae by 16:30 at the latest for a safe Haneda arrival by 18:30.</div>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">🚆 Shijo-mae → Haneda · Depart by 16:30</div>
+        <div class="train-item">
+          <div class="train-time">16:30</div>
+          <div class="train-detail"><div class="train-name">Shijo-mae → Shimbashi</div><div class="train-sub">Yurikamome · ~27 min · ¥390 (~€2.11)</div><span class="train-badge badge-suica">Tap Suica</span></div>
+        </div>
+        <div class="train-item">
+          <div class="train-time">17:00</div>
+          <div class="train-detail"><div class="train-name">Shimbashi → Shinagawa</div><div class="train-sub">JR Yamanote · ~7 min · ¥160 (~€0.87)</div><span class="train-badge badge-suica">Tap Suica</span></div>
+        </div>
+        <div class="train-item">
+          <div class="train-time">17:15</div>
+          <div class="train-detail"><div class="train-name">Shinagawa → Haneda Airport</div><div class="train-sub">Keikyu Airport Express · ~17 min · ¥330 (~€1.80)</div><span class="train-badge badge-suica">Tap Suica</span></div>
+        </div>
+        <div class="train-item">
+          <div class="train-time">~17:35</div>
+          <div class="train-detail"><div class="train-name">✅ Arrive Haneda — ~55 min before deadline</div><div class="train-sub">Deadline: 18:30</div></div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">💡 Tips</div>
+        <div class="tip-item"><div class="tip-dot"></div><div class="tip-text">Bring socks to TeamLab Planets — shoes are removed at the entrance. Loose, comfortable clothing recommended.</div></div>
+        <div class="tip-item"><div class="tip-dot"></div><div class="tip-text">Do NOT ship bags to Haneda via Takkyubin on this day — bring everything with you. Takkyubin requires 48–72h advance notice for airports.</div></div>
+        <div class="tip-item"><div class="tip-dot"></div><div class="tip-text">Use remaining Suica balance at convenience stores or vending machines before departure. Refund remaining balance at Haneda Suica machines (minus ¥220 / ~€1.20 handling fee).</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ESSENTIALS -->
+  <div class="city-divider" id="essentials">
+    <div class="city-divider-line"></div>
+    <div class="city-divider-label">📋 Full Booking Checklist</div>
+    <div class="city-divider-line"></div>
+  </div>
+
+  <div class="day-card" id="checklist">
+    <div class="day-header" onclick="toggle('checklist')">
+      <div class="day-date-block gold">
+        <div class="day-num" style="font-size:22px">✓</div>
+        <div class="day-month">Todo</div>
+      </div>
+      <div class="day-info">
+        <div class="day-label">Tap to check off as you book</div>
+        <div class="day-title">Everything to arrange</div>
+        <div class="day-summary">Trains · Activities · Documents</div>
+      </div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+      <div class="section">
+        <div class="section-label">🚆 Train reservations</div>
+        <div class="checklist-item checked" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label"><strong>Apr 8</strong> · Nozomi 135 · Shinagawa 09:07 → Kyoto 11:15 · Res. 46821 ✅</div></div>
+        <div class="checklist-item checked" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label"><strong>Apr 13</strong> · Thunder-Bird 9 + Tsurugi 10 · Kyoto 09:11 → Kanazawa 11:01 · Res. 42190 ✅</div></div>
+        <div class="checklist-item checked" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label"><strong>Apr 15</strong> · Kagayaki 506 · Kanazawa 09:07 → Tokyo 11:36 · Res. 43233 ✅</div></div>
+      </div>
+      <div class="section">
+        <div class="section-label">🎨 Activities already reserved</div>
+        <div class="checklist-item checked" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">Apr 5 · Kapi Neko cat/capybara café · 17:00 ✅</div></div>
+        <div class="checklist-item checked" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">Apr 8 · Sumo experience · 19:00 ✅</div></div>
+        <div class="checklist-item checked" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">Apr 9 · City bike tour · 10:00–13:00 ✅</div></div>
+        <div class="checklist-item checked" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">Apr 15 · Owl Cafe Tokyo Akiba Fukurou · 17:00 ✅</div></div>
+        <div class="checklist-item checked" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">Apr 16 · TeamLab Planets · 10:00 ✅</div></div>
+      </div>
+      <div class="section">
+        <div class="section-label">🏎 Still to book — urgent</div>
+        <div class="checklist-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">Apr 15 · Harbor Circuit Makuhari — walk-in, no booking needed · <a href="https://www.harbor-circuit.com/makuhari-about?lang=en" target="_blank">harbor-circuit.com</a></div></div>
+      </div>
+      <div class="section">
+        <div class="section-label">📄 Documents — before leaving Belgium</div>
+        <div class="checklist-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">4 Welcome Suica cards — buy at Haneda on arrival (or set up digital Suica on phones)</div></div>
+        <div class="checklist-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">Notify bank/card of Japan travel</div></div>
+      </div>
+      <div class="section">
+        <div class="section-label">🐱 Takkyubin — luggage shipping reminders</div>
+        <div class="checklist-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">Apr 6 evening: Bamba Hotel → ship bags to Eigetsu Kyoto</div></div>
+        <div class="checklist-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">Apr 12 evening: Eigetsu → ship bags to Utaimachi Kanazawa</div></div>
+        <div class="checklist-item" onclick="toggleCheck(this)"><div class="check-box">✓</div><div class="check-label">Apr 14 evening: Utaimachi → ship bags to La Vista Tokyo Bay</div></div>
+      </div>
+      <div class="section">
+        <div class="section-label">💴 Total estimated train costs (family of 4)</div>
+        <table class="fare-table">
+          <tr><td>Shinagawa → Kyoto (Apr 8)</td><td>~€268</td></tr>
+          <tr><td>Kyoto ↔ Nara (Apr 10)</td><td>~€27</td></tr>
+          <tr><td>Kyoto ↔ Osaka (Apr 11)</td><td>~€16</td></tr>
+          <tr><td>Kyoto → Kanazawa (Apr 13)</td><td>~€146</td></tr>
+          <tr><td>Kanazawa → Tokyo (Apr 15)</td><td>~€268</td></tr>
+          <tr><td>Local transit (est.)</td><td>~€50</td></tr>
+          <tr><td><strong>Total trains</strong></td><td><strong>~€775</strong></td></tr>
+        </table>
+        <div style="font-size:11px; color: var(--muted); margin-top:8px;">Rate: 1 EUR = ¥184.53 · March 2026</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <span class="footer-rate">1 EUR = ¥184.53</span> · April 4–16, 2026 · Family of 4
+</footer>
+
+<script>
+function toggle(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+}
+function jumpTo(id, btn) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.querySelectorAll('.city-pill').forEach(p => p.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+document.getElementById('day-apr3').classList.add('open');
+</script>
+</body>
+</html>
